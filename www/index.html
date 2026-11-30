@@ -458,7 +458,7 @@ html:root{--bg:light-dark(#f1f3f8,#0c1120)!important;--card:light-dark(#ffffff,#
 html:root body{background:var(--bg)!important}
 html:root header,html:root:not(.lt) header,html:root.lt header{background:linear-gradient(180deg,#3f8cff,#2563eb)!important;border-radius:0 0 30px 30px;box-shadow:0 10px 26px #2563eb38!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding-bottom:18px!important}
 html:root:not(.lt) header{background:linear-gradient(180deg,#2d64dc,#1a3a9c)!important;box-shadow:0 10px 26px #0008!important}
-html:root header .emw,html:root.lt header .emw{color:#fff!important}html:root header .emw b,html:root.lt header .emw b{color:#ffd23f!important}
+html:root header .emw,html:root.lt header .emw{color:#fff!important}html:root header .emw b,html:root.lt header .emw b{color:#ff5a52!important;text-shadow:0 1px 0 #fff3,0 0 1px #fff}
 html:root header .lslot,html:root.lt header .lslot{background:#fff!important;box-shadow:0 4px 12px #0b2a8030!important;border-radius:14px!important;height:36px}
 html:root header .lit{line-height:36px!important;color:#9fb3e6!important}html:root header .lit.c{color:#2563eb!important}
 html:root header .lslot.open::before{background:linear-gradient(90deg,#fff 20%,#fff0)!important}html:root header .lslot.open::after{background:linear-gradient(-90deg,#fff 20%,#fff0)!important}
@@ -479,7 +479,7 @@ html:root button.blue{background:#2563eb!important;border-color:#2563eb!importan
 html:root input,html:root select,html:root textarea{border-radius:16px!important}
 /* nav: bright blue active circle */
 html body nav button:before{background:linear-gradient(145deg,#4f94ff,#2563eb)!important;box-shadow:0 10px 22px #2563eb66,inset 0 1px 0 #ffffff50!important}
-html:root.lt body nav button{color:#2563eb!important}html:root.lt body nav button.on{color:#fff!important}
+html:root.lt body nav button{color:#2563eb!important}html:root body nav button.on,html:root.lt body nav button.on,html:root:not(.lt) body nav button.on{color:#fff!important}
 
 /* ===== EduMate AI ===== */
 #aiFab{position:fixed;z-index:45;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));width:60px;height:60px;min-height:0;padding:0;border:3px solid #fff;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#4f94ff,#2563eb);box-shadow:0 10px 24px #2563eb66;cursor:pointer;animation:aiPulse 3s ease-in-out infinite}
