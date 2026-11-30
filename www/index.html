@@ -548,6 +548,10 @@ html:root #v-set .sg>.srow:first-child,html:root #v-set .sg>details:first-child>
 @media(prefers-reduced-motion:reduce){#aiFab img,.aihero img,.hbot img{animation:none}}
 
 /* QA fixes */
+#v-auth{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain}
+.anbw{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}.aglass{z-index:1}
+#v-start,.csh,.aib,.ailog{overflow-x:hidden}
+html{overflow-x:hidden}
 html:root:not(.lt){color-scheme:dark}html:root.lt{color-scheme:light}
 html body nav{max-width:520px;margin:0 auto!important}
 @media(min-width:560px){#aiFab{right:calc(50% - 250px)}}
@@ -683,7 +687,7 @@ if(seen)sp.remove();else{spTink();sp.addEventListener('click',hide);setTimeout(h
   <div id="wipeMsg"></div>
 </section>
 <section id="v-auth" class="hide">
-  <div class="anb an0" aria-hidden="true"><i></i><i></i><i class="r"></i><i></i><span>5</span></div><div class="anb an1" aria-hidden="true"><i></i><i></i><i class="r"></i><i></i><span>4</span></div><div class="anb an2" aria-hidden="true"><i></i><i></i><i class="r"></i><i></i><span>5</span></div>
+  <div class="anbw" aria-hidden="true"><div class="anb an0" aria-hidden="true"><i></i><i></i><i class="r"></i><i></i><span>5</span></div><div class="anb an1" aria-hidden="true"><i></i><i></i><i class="r"></i><i></i><span>4</span></div><div class="anb an2" aria-hidden="true"><i></i><i></i><i class="r"></i><i></i><span>5</span></div></div>
   <div class="aglass">
     <img class="alogo" id="auLogo" alt="">
     <div class="emw awm">Edu<b>Mate</b></div>
