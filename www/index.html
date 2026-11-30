@@ -471,9 +471,6 @@ html:root:not(.lt) .hc{background:linear-gradient(145deg,#3470e6,#1b3c9e)!import
 html:root .card,html:root .stat,html:root .sg,html:root .hcd,html:root .htip,html:root .jrow,html:root .pfc,html:root .srow{border-color:transparent!important}
 html:root .card,html:root .sg,html:root .pfc{border-radius:28px!important;box-shadow:0 6px 22px #1b2a500d}
 html:root:not(.lt) .card,html:root:not(.lt) .sg,html:root:not(.lt) .pfc{box-shadow:0 6px 22px #0005}
-/* primary actions: yellow pill */
-html:root .ago,html:root button.pri,html:root #runBtn,html:root #stGo,html:root #cshOk{background:var(--yel)!important;color:#1a1d26!important;border:0!important;border-radius:999px!important;box-shadow:0 10px 22px #ffc21a55!important;font-weight:800!important}
-html:root .ago svg,html:root #runBtn svg{color:#1a1d26}
 html:root button.blue{background:#2563eb!important;border-color:#2563eb!important;border-radius:999px!important}
 /* inputs */
 html:root input,html:root select,html:root textarea{border-radius:16px!important}
@@ -507,7 +504,7 @@ nav.hide~#aiFab,body[data-v=check] #aiFab,body[data-v=profile] #aiFab,body[data-
 .aisug button{flex:none;min-height:36px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--blueBg);background:var(--card);color:var(--blue);font-size:13.5px;font-weight:700;white-space:nowrap}
 .aif{display:flex;gap:8px;align-items:flex-end;padding:8px 12px 12px}
 .aif textarea{flex:1;resize:none;max-height:120px;min-height:48px;border-radius:24px!important;padding:13px 16px;border:0;background:var(--card);box-shadow:0 4px 14px #1b2a5010;font-size:15px}
-#aiSend{width:48px;height:48px;min-height:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--yel,#ffc21a);color:#1a1d26;box-shadow:0 8px 18px #ffc21a55;flex:none}#aiSend svg{width:21px;height:21px}
+#aiSend{width:48px;height:48px;min-height:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#4f94ff,#2563eb);color:#fff;box-shadow:0 8px 18px #2563eb55;flex:none}#aiSend svg{width:21px;height:21px}
 #aiSend:disabled{opacity:.5}
 @media(prefers-reduced-motion:reduce){#aiFab{animation:none}.aib{transition:none}}
 /* nav: no focus ring on tap */
@@ -724,11 +721,11 @@ if(seen)sp.remove();else{spTink();sp.addEventListener('click',hide);setTimeout(h
   <button type="button" class="cgo" id="cshOk" data-t="createClass"></button>
 </div></div>
 <nav>
-  <button data-go="home" class="on"><svg class="ni f" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 10.2 12 4l8 6.2V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z" stroke="currentColor" stroke-width="1.6"/><path d="M10 20.5v-5h4v5" stroke="currentColor" stroke-width="1.6"/></svg><span data-t="navHome"></span><i class="ndot"></i></button>
+  <button data-go="home" class="on"><svg class="ni f" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6 1.8 11.2a.6.6 0 0 0 .4 1.1H4.5V20a1.5 1.5 0 0 0 1.5 1.5h3.8v-5.3a2.2 2.2 0 0 1 4.4 0v5.3H18a1.5 1.5 0 0 0 1.5-1.5v-7.7h2.3a.6.6 0 0 0 .4-1.1z"/></svg><span data-t="navHome"></span><i class="ndot"></i></button>
   <button data-go="check"><svg class="ni f" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M8 3.5h8M8 3.5A1.5 1.5 0 0 0 6.5 5v14A1.5 1.5 0 0 0 8 20.5h8a1.5 1.5 0 0 0 1.5-1.5V5A1.5 1.5 0 0 0 16 3.5" stroke="currentColor" stroke-width="1.6"/><path d="m9.5 12 2 2 3.5-4" stroke="currentColor" stroke-width="1.8"/></svg><span data-t="navCheck"></span><i class="ndot"></i></button>
   <button data-go="journal"><svg class="ni f" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4.5 18.5V5.5a2 2 0 0 1 2-2h13v13h-13a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13" stroke="currentColor" stroke-width="1.6"/><path d="M9 8h6" stroke="currentColor" stroke-width="1.6"/></svg><span data-t="navJournal"></span><i class="ndot"></i></button>
   <button data-go="set"><svg class="ni f" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" stroke="currentColor" stroke-width="1.6"/></svg><span data-t="navSet"></span><i class="ndot"></i></button>
-  <button type="button" id="meBtn" class="nme hide"><span class="ava" id="meAva"></span><span data-t="navMe"></span></button>
+  <button type="button" id="meBtn" class="nme hide"><svg class="ni f" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.6" r="4.3" fill="currentColor"/><path fill="currentColor" d="M3.5 19.6c0-3.6 3.8-6.1 8.5-6.1s8.5 2.5 8.5 6.1c0 .9-.7 1.6-1.6 1.6H5.1c-.9 0-1.6-.7-1.6-1.6z"/></svg><span class="ava hide" id="meAva"></span><span data-t="navMe"></span></button>
 </nav>
 <button type="button" id="aiFab" aria-label="EduMate AI"><b>AI</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="M19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z" opacity=".8"/></svg></button>
 <div id="aiSheet" class="csh" aria-hidden="true"><div class="aib" role="dialog" aria-labelledby="aiT">
