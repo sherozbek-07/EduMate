@@ -437,14 +437,14 @@ nav #meBtn.on .ava{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px #2f55d4}
 :root:not(.lt) nav #meBtn.on .ava{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px #8aa5ff}
 
 /* === floating glass nav (LakLak style) === */
-html body nav{left:14px!important;right:14px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;height:66px;padding:0 8px!important;border-radius:34px!important;border:1px solid #ffffffb0!important;background:rgba(255,255,255,.52)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 12px 32px #1f3a9326,inset 0 1px 0 #fff!important;align-items:center;overflow:visible}
+html body nav{left:14px!important;right:14px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;height:70px;padding:0 5px!important;border-radius:35px!important;border:1px solid #ffffffb0!important;background:rgba(255,255,255,.52)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 12px 32px #1f3a9326,inset 0 1px 0 #fff!important;align-items:center;overflow:visible}
 html:root:not(.lt) body nav{background:rgba(28,36,64,.55)!important;border-color:#ffffff1c!important;box-shadow:0 12px 32px #0009,inset 0 1px 0 #ffffff14!important}
-html body nav button{min-height:0!important;height:66px;padding:0!important;display:grid!important;place-items:center;color:#2f55d4!important;position:relative}
+html body nav button{min-height:0!important;height:70px;padding:0!important;display:grid!important;place-items:center;color:#2f55d4!important;position:relative}
 html:root:not(.lt) body nav button{color:#7d9bff!important}
 html body nav button>span:not(.ava){position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 html body nav button .ni{display:block!important;width:29px!important;height:29px!important;position:relative;z-index:1;transition:transform .3s cubic-bezier(.3,1.5,.5,1),color .2s}
-html body nav button:before{content:'';position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:linear-gradient(145deg,#4d72f0,#2443b8);box-shadow:0 10px 22px #2f55d466,inset 0 1px 0 #ffffff40;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
-html body nav button.on:before{transform:scale(1.14)}
+html body nav button:before{content:'';position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:linear-gradient(145deg,#4d72f0,#2443b8);box-shadow:0 4px 10px #2f55d440,inset 0 1px 0 #ffffff40;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+html body nav button.on:before{transform:scale(1)}
 html body nav button.on{color:#fff!important}
 html body nav button.on .ni{transform:scale(1.05)}
 html body nav button:active .ni{transform:scale(.88)}
@@ -475,11 +475,11 @@ html:root button.blue{background:#2563eb!important;border-color:#2563eb!importan
 /* inputs */
 html:root input,html:root select,html:root textarea{border-radius:16px!important}
 /* nav: bright blue active circle */
-html body nav button:before{background:linear-gradient(145deg,#4f94ff,#2563eb)!important;box-shadow:0 10px 22px #2563eb66,inset 0 1px 0 #ffffff50!important}
+html body nav button:before{background:linear-gradient(145deg,#4f94ff,#2563eb)!important;box-shadow:0 4px 10px #2563eb40,inset 0 1px 0 #ffffff50!important}
 html:root.lt body nav button{color:#2563eb!important}html:root body nav button.on,html:root.lt body nav button.on,html:root:not(.lt) body nav button.on{color:#fff!important}
 
 /* ===== EduMate AI ===== */
-#aiFab{position:fixed;z-index:45;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));width:60px;height:60px;min-height:0;padding:0;border:3px solid #fff;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#4f94ff,#2563eb);box-shadow:0 10px 24px #2563eb66;cursor:pointer;animation:aiPulse 3s ease-in-out infinite}
+#aiFab{position:fixed;z-index:45;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));width:60px;height:60px;min-height:0;padding:0;border:3px solid #fff;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#4f94ff,#2563eb);box-shadow:0 10px 24px #2563eb66;cursor:pointer;animation:aiPulse 3s ease-in-out infinite}
 #aiFab b{font:900 19px/1 Manrope,system-ui,sans-serif;letter-spacing:-.02em}
 #aiFab svg{position:absolute;top:6px;right:7px;width:15px;height:15px;color:#ffd23f}
 #aiFab:active{transform:scale(.92)}
