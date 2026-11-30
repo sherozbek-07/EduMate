@@ -426,6 +426,36 @@ header .hand{margin-left:0}
 html:root:not(.lt) header{background:linear-gradient(100deg,rgba(26,42,120,.96),rgba(32,51,143,.96))!important}
 html:root.lt header{background:rgba(255,255,255,.9)!important}
 .hide.hide,[hidden]{display:none!important}
+
+/* === floating island header (3A: glowing border) === */
+@property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
+html:root header,html:root:not(.lt) header{position:sticky;top:max(8px,env(safe-area-inset-top));z-index:30;margin:max(8px,env(safe-area-inset-top)) 10px 4px;padding:7px 7px 7px 8px!important;gap:7px;border-radius:24px;border:2px solid transparent;
+ background:linear-gradient(135deg,#21399f,#141f62) padding-box,conic-gradient(from var(--ga),#4d7cff,#ff5c5c,#ffd166,#4d7cff) border-box!important;
+ box-shadow:0 10px 28px #2a55ff40,0 0 22px #ff5c5c22!important;-webkit-backdrop-filter:none;backdrop-filter:none;animation:gaSpin 6s linear infinite}
+@keyframes gaSpin{to{--ga:360deg}}
+html:root.lt header{background:linear-gradient(135deg,#ffffff,#f3f6ff) padding-box,conic-gradient(from var(--ga),#4d7cff,#ff5c5c,#ffd166,#4d7cff) border-box!important;box-shadow:0 10px 26px #2f55d42a,0 0 18px #ff5c5c1a!important}
+header>img{width:32px!important;height:32px!important;border-radius:10px!important}
+header h1.emw{font-size:21px!important}
+header .hand{display:none}
+header #thBtn{order:1}header .lslot{order:2}header #meBtn{order:3}
+#thBtn{min-height:0;padding:0;border:0;background:none;border-radius:50%;-webkit-tap-highlight-color:transparent}
+#thBtn .tpill{width:34px;height:34px;padding:0;border-radius:50%;border:0;justify-content:center;overflow:hidden;background:radial-gradient(circle at 35% 30%,#3b4a8a,#0b1338);box-shadow:inset 0 0 0 1px #ffffff30}
+#thBtn .tk{display:none}
+#thBtn .tpill i{position:absolute;inset:0;flex:none;height:auto;transition:transform .5s cubic-bezier(.4,1.4,.5,1),opacity .3s}
+#thBtn .tpill svg{width:16px;height:16px}
+#thBtn .tm{color:#ffd166}#thBtn .ts{color:#f0a020;opacity:0;transform:rotate(-90deg) scale(.4)}
+.lt #thBtn .tpill{background:radial-gradient(circle at 35% 30%,#fff7df,#ffe2a1);box-shadow:inset 0 0 0 1px #f0c86a}
+.lt #thBtn .tm{opacity:0;transform:rotate(90deg) scale(.4)}.lt #thBtn .ts{opacity:1;transform:none}
+header .lslot{height:34px;width:46px;border-radius:99px;background:#ffffff1c;box-shadow:inset 0 0 0 1px #ffffff26;color-scheme:dark}
+header .lslot.open{width:150px}
+header .lit{line-height:34px;color:#ffffff70}header .lit.c{color:#fff}
+header .lslot.open::before{background:linear-gradient(90deg,#1d2f88 20%,#1d2f8800)}header .lslot.open::after{background:linear-gradient(-90deg,#18246f 20%,#18246f00)}
+.lt header .lslot{background:#eef2ff;box-shadow:inset 0 0 0 1px #dfe6fb}.lt header .lit{color:#9aa6cc}.lt header .lit.c{color:#2f55d4}
+.lt header .lslot.open::before{background:linear-gradient(90deg,#fff 20%,#fff0)}.lt header .lslot.open::after{background:linear-gradient(-90deg,#f3f6ff 20%,#f3f6ff00)}
+header #meBtn{width:34px;height:34px;border:0!important;color:#fff;font-size:12px;font-weight:900;background:linear-gradient(135deg,#ffb547,#ff6b6b);box-shadow:0 0 0 2px #ffffff30}
+@media(prefers-reduced-motion:reduce){html:root header{animation:none}#thBtn .tpill i{transition:none}}
+/* nav: no focus ring on tap */
+nav button,nav button:focus,nav button:focus-visible{outline:none!important;-webkit-tap-highlight-color:transparent}
 </style>
 <script>
 {const sp=document.getElementById('sp');let seen=false;try{seen=sessionStorage.getItem('em_sp')==='1';sessionStorage.setItem('em_sp','1')}catch(e){}
