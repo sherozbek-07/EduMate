@@ -435,6 +435,23 @@ nav #meBtn .ava{width:28px;height:28px;font-size:11px;font-weight:900;color:#fff
 nav #meBtn:active .ava{transform:scale(.9)}
 nav #meBtn.on .ava{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px #2f55d4}
 :root:not(.lt) nav #meBtn.on .ava{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px #8aa5ff}
+
+/* === floating glass nav (LakLak style) === */
+html body nav{left:14px!important;right:14px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;height:66px;padding:0 8px!important;border-radius:34px!important;border:1px solid #ffffffb0!important;background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 12px 32px #1f3a9326,inset 0 1px 0 #fff!important;align-items:center;overflow:visible}
+html:root:not(.lt) body nav{background:rgba(28,36,64,.74)!important;border-color:#ffffff1c!important;box-shadow:0 12px 32px #0009,inset 0 1px 0 #ffffff14!important}
+html body nav button{min-height:0!important;height:66px;padding:0!important;display:grid!important;place-items:center;color:#2f55d4!important;position:relative}
+html:root:not(.lt) body nav button{color:#7d9bff!important}
+html body nav button>span:not(.ava){position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html body nav button .ni{width:30px!important;height:30px!important;position:relative;z-index:1;transition:transform .3s cubic-bezier(.3,1.5,.5,1),color .2s}
+html body nav button:before{content:'';position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:linear-gradient(145deg,#4d72f0,#2443b8);box-shadow:0 10px 22px #2f55d466,inset 0 1px 0 #ffffff40;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+html body nav button.on:before{transform:scale(1.14)}
+html body nav button.on{color:#fff!important}
+html body nav button.on .ni{transform:scale(1.05)}
+html body nav button:active .ni{transform:scale(.88)}
+nav #meBtn .ava{width:32px!important;height:32px!important;font-size:12px!important;box-shadow:0 0 0 2.5px #2f55d4!important}
+:root:not(.lt) nav #meBtn .ava{box-shadow:0 0 0 2.5px #7d9bff!important}
+main{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+@media(prefers-reduced-motion:reduce){html body nav button:before,html body nav button .ni{transition:none}}
 /* nav: no focus ring on tap */
 nav button,nav button:focus,nav button:focus-visible{outline:none!important;-webkit-tap-highlight-color:transparent}
 </style>
