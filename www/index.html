@@ -5311,7 +5311,7 @@ async function rdEpub(b,blob){const E=await epubLib();const bk=E(await blob.arra
  bk.ready.then(()=>bk.locations.generate(1200)).then(()=>{const c=rend.currentLocation();if(c&&c.start)rdProgress(bk.locations.percentageFromCfi(c.start.cfi))}).catch(()=>{});
  rend.on('relocated',loc=>{b.pos=loc.start.cfi;const pct=bk.locations.length()?bk.locations.percentageFromCfi(loc.start.cfi):(loc.start.percentage||0);const pg=loc.start.displayed;rdProgress(pct,`${Math.round(pct*100)}%`+(pg?` · ${pg.page}/${pg.total}`:''))});
  LIB.rd.go=dir=>dir>0?rend.next():rend.prev()}
-async function rdTxt(b,blob){let txt=await blob.text();if(/�/.test(txt.slice(0,2000))){try{txt=new TextDecoder('windows-1251').decode(await blob.arrayBuffer())}catch(e){}}
+async function rdTxt(b,blob){let txt=await blob.text();if(/\uFFFD/.test(txt.slice(0,2000))){try{txt=new TextDecoder('windows-1251').decode(await blob.arrayBuffer())}catch(e){}}
  const body=$('#rdBody');body.className='rdbody txt';body.innerHTML=`<article class="rdtxt" style="font-size:${rdCfg.fs*0.17}px">${txt.split(/\n\s*\n/).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('')}</article>`;
  const upd=()=>{const m=body.scrollHeight-body.clientHeight;const p=m>0?body.scrollTop/m:1;b.pos=p;rdProgress(p,`${Math.round(p*100)}%`)};body.onscroll=()=>{cancelAnimationFrame(upd.r);upd.r=requestAnimationFrame(upd)};
  requestAnimationFrame(()=>{if(b.pos)body.scrollTop=(body.scrollHeight-body.clientHeight)*b.pos;upd()});
