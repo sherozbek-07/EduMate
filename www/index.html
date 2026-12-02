@@ -635,6 +635,13 @@ html:root:not(.lt) .cman{background:var(--bg);border-color:var(--line);color:var
 .rdnav.p{left:0}.rdnav.n{right:0}
 #rd[data-type=pdf] .rdnav,#rd[data-type=txt] .rdnav{display:none}
 @media(prefers-reduced-motion:reduce){.bkf{animation:none}}
+
+/* nav circle must fit inside the bar (5 tabs) */
+html body nav{padding:0 7px!important;overflow:hidden!important}
+html body nav button{min-width:0!important}
+html body nav button:before{width:min(56px,calc(100% - 4px))!important;height:auto!important;aspect-ratio:1;margin:0!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%) scale(0)!important}
+html body nav button.on:before{transform:translate(-50%,-50%) scale(1)!important}
+html body nav button .ni{width:27px!important;height:27px!important}
 /* nav: no focus ring on tap */
 nav button,nav button:focus,nav button:focus-visible{outline:none!important;-webkit-tap-highlight-color:transparent}
 </style>
