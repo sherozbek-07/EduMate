@@ -7,8 +7,8 @@ android {
         applicationId "uz.edumate.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode((System.getenv("BUILD_NUM") ?: "1").toInteger())
+        versionName "1.0." + (System.getenv("BUILD_NUM") ?: "0")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,7 +16,20 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        edumate {
+            if (System.getenv("KS_PATH")) {
+                storeFile file(System.getenv("KS_PATH"))
+                storePassword System.getenv("KS_PASS")
+                keyAlias "edumate"
+                keyPassword System.getenv("KS_PASS")
+            }
+        }
+    }
     buildTypes {
+        debug {
+            if (System.getenv("KS_PATH")) signingConfig signingConfigs.edumate
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'

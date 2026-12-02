@@ -11,6 +11,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      BUILD_NUM: ${{ github.run_number }}
+      KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,6 +23,17 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      - name: Imzo kalitini tayyorlash
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/edumate.jks"; echo "KS_PATH=$RUNNER_TEMP/edumate.jks" >> "$GITHUB_ENV"; echo "Doimiy kalit bilan imzolanadi"; else echo "::warning::ANDROID_KEYSTORE_B64 yo'q - vaqtinchalik kalit ishlatiladi, yangilanish o'rnatilmaydi"; fi
+      - name: Versiya raqamini qo'yish
+        run: |
+          sed -i "s/const APP_BUILD=0;/const APP_BUILD=${BUILD_NUM};/" www/index.html
+          grep -q "const APP_BUILD=${BUILD_NUM};" www/index.html
+          git log -1 --format=%s > notes.txt
+          echo "build:${BUILD_NUM}" >> notes.txt
       - name: Paketlarni o'rnatish
         run: npm ci
       - name: Veb fayllarni Android'ga ko'chirish
@@ -40,7 +54,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: EduMate (eng so'nggi versiya)
-          body: "Telefonga o'rnatish uchun EduMate.apk faylini yuklab oling."
+          name: EduMate 1.0.${{ github.run_number }}
+          body_path: notes.txt
           files: EduMate.apk
           make_latest: true
