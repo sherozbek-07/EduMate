@@ -5389,7 +5389,7 @@ $('#lang').addEventListener('change',()=>{cfg.lang=$('#lang').value;store.set('c
 
 /* ---------- navigation ---------- */
 const views=['home','desk','check','journal','shelf','plan','test','svc','set','auth','profile','stu'];
-function go(v){document.body.dataset.v=v;try{const base=v==='home'||v==='stu'||v==='auth'||v==='profile';if(!base&&!history.state?.em)history.pushState({em:1},'');else if(base&&history.state?.em&&$('#v-start').classList.contains('hide'))history.back()}catch(e){}const STU=(prof?prof.role:ROLE)==='student';if(v==='home'&&STU)v='stu';curView=v;document.querySelector('nav').classList.toggle('hide',v==='auth'||v==='profile');document.querySelectorAll('nav [data-go=desk],nav [data-go=journal]').forEach(b=>b.classList.toggle('hide',STU));if(v==='stu')document.querySelector('nav [data-go=home]').classList.add('on');views.forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v||(v==='stu'&&b.dataset.go==='home')||(b.dataset.alt||'').split(' ').includes(v)));if(v==='desk')renderDesk();if(v==='desk'||v==='home')window._fromDesk=v==='desk';if(v==='home')renderStats();if(v==='journal')renderJournal();if(v==='set')renderSet();if(v==='plan')renderPlanForm();if(v==='home'||v==='check'||v==='set')applySubj();if(v==='test')renderTestForm();if(v==='shelf')renderShelf();scrollTo(0,0)}
+function go(v){document.body.dataset.v=v;try{const base=v==='home'||v==='stu'||v==='auth'||v==='profile';if(!base&&!history.state?.em)history.pushState({em:1},'');else if(base&&history.state?.em&&$('#v-start').classList.contains('hide'))history.back()}catch(e){}const STU=(prof?prof.role:ROLE)==='student';if(v==='home'&&STU)v='stu';curView=v;document.querySelector('nav').classList.toggle('hide',v==='auth'||v==='profile');document.querySelectorAll('nav [data-go=desk],nav [data-go=journal]').forEach(b=>b.classList.toggle('hide',STU));if(v==='stu')document.querySelector('nav [data-go=home]').classList.add('on');views.forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v||(v==='stu'&&b.dataset.go==='home')||(b.dataset.alt||'').split(' ').includes(v)));if(v==='desk')renderDesk();if(v==='desk'||v==='home')window._fromDesk=v==='desk';if(v==='home')renderStats();if(v==='journal')renderJournal();if(v==='set')renderSet();if(v==='plan')renderPlanForm();if(v==='plan'||v==='test')setTimeout(syncTopicPh,0);if(v==='home'||v==='check'||v==='set')applySubj();if(v==='test')renderTestForm();if(v==='shelf')renderShelf();scrollTo(0,0)}
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.go==='journal')jS={cls:null,tab:jS.tab,grp:null};go(b.dataset.go)}));
 
 /* ---------- grading ---------- */
@@ -5586,6 +5586,18 @@ function renderDesk(){const td=new Date().toDateString(),today=results.filter(r=
  const nb=(LIB.books&&LIB.books.length)||(store.get('books')||[]).length;$('#dkBook').textContent=t('dkBookSub',nb);$('#dkBookN').textContent=nb||'';$('#dkBookN').classList.toggle('hide',!nb)}
 $('#dkCam').addEventListener('click',()=>{go('check');setTimeout(()=>$('#camIn').click(),60)});
 $('#dkGal').addEventListener('click',()=>{go('check');setTimeout(()=>$('#galIn').click(),60)});
+
+/* topic placeholder per subject */
+const PL_EX={uz:["Ot so'z turkumi","Alisher Navoiy hayoti","Oddiy kasrlarni qo'shish","Present Simple","Имя существительное","Amir Temur davlati","Hujayra tuzilishi","Nyuton qonunlari","Kislorod va uning xossalari","Materiklar va okeanlar","Algoritm tushunchasi","Ikki xonali sonlarni qo'shish"],
+ru:["Имя существительное","Творчество А. С. Пушкина","Сложение обыкновенных дробей","Present Simple","Части речи","Государство Тимура","Строение клетки","Законы Ньютона","Кислород и его свойства","Материки и океаны","Понятие алгоритма","Сложение двузначных чисел"],
+en:["Nouns","Shakespeare's sonnets","Adding fractions","Present Simple","Nouns and their cases","The Timurid Empire","Cell structure","Newton's laws","Oxygen and its properties","Continents and oceans","What is an algorithm","Adding two-digit numbers"],
+tg:["Исм","Ҳаёти Рӯдакӣ","Ҷамъи касрҳои оддӣ","Present Simple","Имя существительное","Давлати Сомониён","Сохти ҳуҷайра","Қонунҳои Нютон","Оксиген ва хосиятҳои он","Материкҳо ва уқёнусҳо","Мафҳуми алгоритм","Ҷамъи ададҳои дурақама"]};
+function topicPh(subjVal){const lang=cfg.lang in PL_EX?cfg.lang:'uz',v=String(subjVal||'').trim().toLowerCase();let ix=-1;
+ for(const l of Object.keys(PL_SUBJ)){const i=PL_SUBJ[l].findIndex(x=>x.toLowerCase()===v);if(i>=0){ix=i;break}}
+ const ex=ix>=0?PL_EX[lang][ix]:null;return ex?({uz:'Masalan:',ru:'Например:',en:'e.g.',tg:'Масалан:'}[lang])+' '+ex:t('plTopicPh')}
+$('#lang').addEventListener('change',()=>setTimeout(syncTopicPh,0));
+function syncTopicPh(){[['#plSubj','#plTopic'],['#tgSubj','#tgTopic']].forEach(([a,b])=>{const A=$(a),B=$(b);if(A&&B)B.placeholder=topicPh(A.value)})}
+['#plSubj','#tgSubj'].forEach(id=>{const el=$(id);if(el){el.addEventListener('input',syncTopicPh);el.addEventListener('change',syncTopicPh)}});
 /* ---------- Test generator (AI) ---------- */
 let tests=store.get('tests')||[],tgSel={n:10,diff:'dMid',types:['mc','tf'],vars:2},tgCur=null,tgTab='q',tgVar=0,tgBlob=null;
 const QT={mc:'qtMc',tf:'qtTf',fill:'qtFill',open:'qtOpen'};
